@@ -24,3 +24,8 @@ See INSTRUCTIONS.md for install, connection, and testing steps.
 
 GPL-2.0. ShipStation is a trademark of its owner; not affiliated
 with or endorsed by ShipStation.
+
+
+## v1.0.2 (2026-12-30)
+
+- Direct-access guards: opening a plugin PHP file by its web address now shows "Illegal Access" instead of a server error.

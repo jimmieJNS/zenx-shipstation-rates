@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && !is_file('includes/application_top.php')) { die('Illegal Access'); }
 /**
  * Tools > zenX ShipStation Rates: connection check + test quote.
  * Settings live in Modules > Shipping > zenX ShipStation Rates.

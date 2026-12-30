@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 /**
  * Legacy language file for Zen Cart versions that load module
  * language files by define() instead of the lang.*.php array form.

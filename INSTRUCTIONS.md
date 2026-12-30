@@ -16,7 +16,7 @@ Requirements: Zen Cart 2.0.0–2.2.3, PHP 8.0+, cURL.
 ## Install
 
 1. Upload the plugin folder so it sits at
-   `zc_plugins/ZenxShipStationRates/v1.0.1/` in your Zen Cart root
+   `zc_plugins/ZenxShipStationRates/v1.0.2/` in your Zen Cart root
    (the zip already contains that layout — unzip it into
    `zc_plugins/`), then install it in
    **Admin > Modules > Plugin Manager**.
@@ -120,3 +120,8 @@ Freight Provider Account ID field, then to the first connected
 provider - so with only one provider connected, changing the setting
 alone does not change the price. This is not the delivery location:
 residential vs commercial address is set separately.
+
+
+## v1.0.2 (2026-12-30)
+
+- Direct-access guards: opening a plugin PHP file by its web address now shows "Illegal Access" instead of a server error.
