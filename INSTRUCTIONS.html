@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>zenX ShipStation Rates — Instructions</title></head><body>
+<h1>zenX ShipStation Rates — Instructions</h1>
+<p>Standalone ShipStation quoting for Zen Cart: live **parcel rates**</p>
+<p>(UPS, FedEx, USPS and any other carrier connected in ShipStation)</p>
+<p>plus **LTL freight quotes** through a freight provider connected in</p>
+<p>ShipStation (for example Worldwide Express). That is all it does —</p>
+<p>it quotes. It never buys labels, books freight, or tracks</p>
+<p>shipments; that happens in ShipStation.</p>
+<p>**A ShipStation account owned by your store is required for live</p>
+<p>rates.** Freight also needs a freight provider connected in</p>
+<p>ShipStation. Demo Mode shows labelled sample rates with no account.</p>
+<p>Requirements: Zen Cart 2.0.0–2.2.3, PHP 8.0+, cURL.</p>
+<h2>Install</h2>
+<p>1. Upload the plugin folder so it sits at</p>
+<p>   `zc_plugins/ZenxShipStationRates/v1.0.1/` in your Zen Cart root</p>
+<p>   (the zip already contains that layout — unzip it into</p>
+<p>   `zc_plugins/`), then install it in</p>
+<p>   **Admin &gt; Modules &gt; Plugin Manager**.</p>
+<p>   On Zen Cart 2.0.0/2.0.1 (no encapsulated module discovery) the</p>
+<p>   installer also copies the shipping module files into the</p>
+<p>   webroot; they are removed again on uninstall.</p>
+<p>2. **Modules &gt; Shipping**: install **zenX ShipStation Rates**.</p>
+<p>   It ships disabled with blank credentials.</p>
+<h2>Connect ShipStation</h2>
+<p>1. In ShipStation, connect your parcel carriers:</p>
+<p>   **Settings &gt; Shipping &gt; Carriers**. For freight, connect a</p>
+<p>   freight provider on the **Your Freight Providers** tab</p>
+<p>   (for example Worldwide Express — enter the client ID and</p>
+<p>   secret your provider gave you there, in ShipStation, not in</p>
+<p>   Zen Cart).</p>
+<p>2. Generate an API key: **ShipStation &gt; Settings &gt; Account &gt;</p>
+<p>   API Settings &gt; API Version V2 &gt; Generate API Key**.</p>
+<p>3. In the Zen Cart module settings, paste the key into</p>
+<p>   **ShipStation v2 API Key** and fill in the ship-from</p>
+<p>   name/address/city/state/ZIP (or set a ShipStation Warehouse ID</p>
+<p>   to rate parcel from a warehouse instead).</p>
+<p>Classic mode instead uses a legacy ShipStation API key + secret</p>
+<p>and quotes parcel only, from the store origin. Freight needs v2.</p>
+<h2>Test before enabling</h2>
+<p>**Tools &gt; zenX ShipStation Rates**:</p>
+<p>- **Connection** lists the carriers and freight providers</p>
+<p>  ShipStation reports for your key.</p>
+<p>- **Test a Quote** rates a parcel or a freight shipment to any</p>
+<p>  city/state/ZIP.</p>
+<p>No account yet? Turn on **Demo Mode** in the module settings to</p>
+<p>see labelled sample rates at checkout. Never leave demo mode on</p>
+<p>in a live store.</p>
+<h2>How quoting works</h2>
+<p>- **Auto mode (default):** carts under the Freight Minimum Weight</p>
+<p>  (default 150 lb) quote parcel; at/over it they quote freight.</p>
+<p>  Settings can force parcel only, freight only, or both side by</p>
+<p>  side.</p>
+<p>- **Parcel:** ShipStation API v2 rates from your connected</p>
+<p>  carriers, cheapest first. Limit carriers with *Parcel Carriers</p>
+<p>  to Quote*, services with *Service Codes to Offer*. Heavy carts</p>
+<p>  split into packages at *Max Package Weight*. Product dimensions</p>
+<p>  (`products_length/width/height`) are used when present,</p>
+<p>  otherwise the default package dimensions.</p>
+<p>- **Freight:** ShipStation v2 freight quotes from your connected</p>
+<p>  provider, pallet handling unit (default 48×40×48 in, one pallet</p>
+<p>  per 2,000 lb), default freight class 50, liftgate/notify/</p>
+<p>  residential accessorials per settings. Set *Freight Delivery</p>
+<p>  Location* to commercial, commercial with dock, construction</p>
+<p>  site, or carrier-terminal pickup if that is how you deliver.</p>
+<p>- **Markup Percent** and **Handling Fee** adjust every rate.</p>
+<p>  **Free Parcel Shipping Over** makes parcel free at/over a cart</p>
+<p>  subtotal (freight is never free through that setting).</p>
+<p>- Method titles are plain text (service + transit days), so order</p>
+<p>  emails and admin stay clean.</p>
+<h2>Uninstall</h2>
+<p>1. Modules &gt; Shipping: remove **zenX ShipStation Rates**</p>
+<p>   (deletes its settings, API key included).</p>
+<p>2. Modules &gt; Plugin Manager: uninstall the plugin (removes the</p>
+<p>   Tools page and any webroot copies made on Zen Cart 2.0.x).</p>
+<p>The plugin creates no tables and no product columns, so nothing</p>
+<p>else is left behind.</p>
+<h2>Disclosure</h2>
+<p>Besides your store, the only outbound calls are to ShipStation</p>
+<p>(`api.shipstation.com`, or `ssapi.shipstation.com` in classic</p>
+<p>mode) to fetch rates, carriers, and freight providers. Demo Mode</p>
+<p>makes no calls at all. Nothing is reported to the plugin author.</p>
+<p>GPL-2.0. ShipStation is a trademark of its owner; this plugin is</p>
+<p>not affiliated with or endorsed by ShipStation.</p>
+
+<h2>Freight Rate Type: retail vs commercial (freight only)</h2>
+<p><strong>Freight Rate Type (Retail / Commercial)</strong> applies to
+LTL freight only. Parcel carriers keep their existing account/list
+rate setting. <strong>commercial</strong> = negotiated/aggressive
+freight pricing (for example a Worldwide Express commercial
+account); <strong>retail</strong> = standard freight pricing.</p>
+<p>The price itself comes from the freight provider account connected
+in ShipStation, so this setting chooses <strong>which connected
+account quotes</strong>. Connect both accounts in ShipStation
+(Settings &gt; Shipping &gt; Carriers &gt; Your Freight Providers),
+then enter each account ID in the matching <strong>Commercial
+Freight Provider Account ID</strong> / <strong>Retail Freight
+Provider Account ID</strong> setting. A blank ID falls back to the
+Freight Provider Account ID field, then to the first connected
+provider - so with only one provider connected, changing the setting
+alone does not change the price. This is not the delivery location:
+residential vs commercial address is set separately.</p>
+</body></html>
